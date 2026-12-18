@@ -28,7 +28,7 @@ CREATE TABLE food (
         REFERENCES product_references(id_product_reference)
 );
 
-CREATE TABLE news (
+CREATE TABLE blog (
     id_news INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
    created_at DATE NOT NULL DEFAULT CURRENT_DATE,
     content TEXT NOT NULL,
