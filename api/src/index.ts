@@ -36,14 +36,6 @@ app.get("/blog/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
-//Delete a specifc article:
-app.delete("/blog/:id", async (req, res) => {
-  const { rows } = await db.query("DELETE FROM blog WHERE id_news=$1", [
-    Number(req.params.id),
-  ]);
-  res.json(rows[0]);
-});
-
 // Modify an article (can use PATCH or PUT):
 app.patch("/blog/:id", async (req, res) => {
   const { rows } = await db.query(
