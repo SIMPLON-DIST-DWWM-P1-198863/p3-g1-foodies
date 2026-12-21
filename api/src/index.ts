@@ -44,6 +44,16 @@ app.delete("/blog/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
+// Modify an article (can use PATCH or PUT):
+app.patch("/blog/:id", async (req, res) => {
+  const { rows } = await db.query(
+    "UPDATE blog SET author=$1, content=$2 WHERE id_news=$3 RETURNING *",
+    [req.body.author, req.body.content, Number(req.params.id)],
+  );
+
+  res.json(rows[0]);
+});
+
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
 });
