@@ -4,23 +4,36 @@ import cors from "cors";
 import { Pool } from "pg";
 
 config();
-const { API_PORT, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_DATABASE } =
+const { API_PORT, PG_HOST, PG_PORT, PG_USER, PG_PASSWORD, PG_DATABASE } =
   process.env;
 const PORT = API_PORT;
 const app = express();
 app.use(cors());
 
+app.use(express.json());
+
 const db = new Pool({
-  host: DB_HOST,
-  port: Number(DB_PORT),
-  user: DB_USER,
-  password: DB_PASSWORD,
-  database: DB_DATABASE,
+  host: PG_HOST,
+  port: Number(PG_PORT),
+  user: PG_USER,
+  password: PG_PASSWORD,
+  database: PG_DATABASE,
 });
 
-app.get("/", async (req, res) => {
-  const { rows } = await db.query("SELECT 1+1;");
+app.get("/blog", async (req, res) => {
+  const { rows } = await db.query(
+    "SELECT * FROM blog ORDER BY created_at DESC;",
+  );
   res.json(rows);
+});
+
+app.post("/blog", async (req, res) => {
+  const { content, author } = req.body;
+  const { rows } = await db.query(
+    `INSERT INTO blog (content, author, created_at) VALUES ($1,$2, NOW());`,
+    [content, author],
+  );
+  res.status(201).json(rows);
 });
 
 app.listen(PORT, () => {
