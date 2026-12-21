@@ -20,13 +20,6 @@ const db = new Pool({
   database: PG_DATABASE,
 });
 
-app.get("/", async (req, res) => {
-  const { rows } = await db.query(
-    "SELECT * FROM blog ORDER BY created_at DESC;",
-  );
-  res.json(rows);
-});
-
 app.post("/blog", async (req, res) => {
   const { content, author } = req.body;
 

@@ -20,7 +20,10 @@ function Blog() {
     <section>
       <h1>Blog</h1>
 
-      <CreateArticle />
+      <section>
+        <h2>Nouvel article</h2>
+        <CreateArticle />
+      </section>
 
       <ul>
         {articles.map((article) => {
