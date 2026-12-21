@@ -12,6 +12,8 @@ const app = express();
 app.use(cors());
 app.use(json());
 
+app.use(express.json());
+
 const db = new Pool({
   //can find these data in the settings of Home PGSQL on SQLectron
   host: PG_HOST,
@@ -27,6 +29,29 @@ app.get("/blog", async (req, res) => {
     "SELECT id_news, created_at, content, author FROM blog",
   );
   res.json(rows);
+});
+
+//Add article:
+app.post("/blog", async (req, res) => {
+  const { content, author } = req.body;
+
+  if (!content || !author) {
+    res.status(400).json({ error: "content et author sont obligatoires" });
+    return;
+  }
+
+  try {
+    const { rows } = await db.query(
+      `INSERT INTO blog (content, author, created_at)
+        VALUES ($1, $2, NOW())
+       RETURNING *;`,
+      [content, author],
+    );
+    res.status(201).json(rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
 });
 
 // Get a specific article:

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import CreateArticle from "../components/CreateArticle";
 import type { Article } from "../types/Article";
 import EditArticle from "../components/EditArticle";
 import DeleteButton from "../components/DeleteButton";
@@ -21,6 +22,10 @@ function Blog() {
     <section>
       <h1>Blog</h1>
 
+      <section>
+        <CreateArticle />
+      </section>
+
       <ul>
         {articles.map((article) => {
           return (
@@ -29,9 +34,11 @@ function Blog() {
               <p>{article.created_at}</p>
               <p>{article.author}</p>
               <p>{article.content}</p>
+              
 
               <DeleteButton id={article.id_news} />
               <EditArticle article={article} />
+              
             </li>
           );
         })}
