@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import type { Article } from "../types/Article";
+import EditArticle from "../components/EditArticle";
 import DeleteButton from "../components/DeleteButton";
 
 function Blog() {
@@ -30,6 +31,7 @@ function Blog() {
               <p>{article.content}</p>
 
               <DeleteButton id={article.id_news} />
+              <EditArticle article={article} />
             </li>
           );
         })}
