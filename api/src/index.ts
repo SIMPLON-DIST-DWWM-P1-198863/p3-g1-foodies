@@ -5,24 +5,26 @@ import { Pool } from "pg";
 import { json } from "express";
 
 config();
-const PORT = process.env.API_PORT;
+const { API_PORT, PG_HOST, PG_PORT, PG_USER, PG_PASSWORD, PG_DATABASE } =
+  process.env;
+const PORT = API_PORT;
 const app = express();
 app.use(cors());
 app.use(json());
 
 const db = new Pool({
   //can find these data in the settings of Home PGSQL on SQLectron
-  host: process.env.PG_HOST,
-  port: Number(process.env.PG_PORT),
-  user: process.env.PG_USER,
-  password: process.env.PG_PASSWORD,
-  database: process.env.PG_DATABASE,
+  host: PG_HOST,
+  port: Number(PG_PORT),
+  user: PG_USER,
+  password: PG_PASSWORD,
+  database: PG_DATABASE,
 });
 
 //Get first table:
 app.get("/blog", async (req, res) => {
   const { rows } = await db.query(
-    "SELECT id_news, created_at, content, author FROM blog LIMIT 10",
+    "SELECT id_news, created_at, content, author FROM blog",
   );
   res.json(rows);
 });
