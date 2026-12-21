@@ -29,13 +29,25 @@ app.get("/blog", async (req, res) => {
 
 app.post("/blog", async (req, res) => {
   const { content, author } = req.body;
-  const { rows } = await db.query(
-    `INSERT INTO blog (content, author, created_at) VALUES ($1,$2, NOW());`,
-    [content, author],
-  );
-  res.status(201).json(rows);
-});
 
+  if (!content || !author) {
+    res.status(400).json({ error: "content et author sont obligatoires" });
+    return;
+  }
+
+  try {
+    const { rows } = await db.query(
+      `INSERT INTO blog (content, author, created_at)
+        VALUES ($1, $2, NOW())
+       RETURNING *;`,
+      [content, author],
+    );
+    res.status(201).json(rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
+});
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
 });
