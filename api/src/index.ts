@@ -19,11 +19,6 @@ const db = new Pool({
   database: process.env.PG_DATABASE,
 });
 
-//Initialization:
-app.get("/", (req, res) => {
-  res.json({ msg: "Hello dear visitor, please go to /blog" });
-});
-
 //Get first table:
 app.get("/blog", async (req, res) => {
   const { rows } = await db.query(
@@ -43,20 +38,9 @@ app.get("/blog/:id", async (req, res) => {
 
 //Delete a specifc article:
 app.delete("/blog/:id", async (req, res) => {
-  const { rows } = await db.query(
-    "DELETE FROM blog WHERE id_news=$1 RETURNING *",
-    [Number(req.params.id)],
-  );
-  res.json(rows[0]);
-});
-
-// Modify an article (can use PATCH or PUT):
-app.patch("/blog/:id", async (req, res) => {
-  const { rows } = await db.query(
-    "UPDATE blog SET author=$1, content=$2 WHERE id_news=$3 RETURNING *",
-    [req.body.author, req.body.content, Number(req.params.id)],
-  );
-
+  const { rows } = await db.query("DELETE FROM blog WHERE id_news=$1", [
+    Number(req.params.id),
+  ]);
   res.json(rows[0]);
 });
 
