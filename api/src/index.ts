@@ -2,6 +2,7 @@ import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
+import { json } from "express";
 
 config();
 const { API_PORT, PG_HOST, PG_PORT, PG_USER, PG_PASSWORD, PG_DATABASE } =
@@ -9,8 +10,10 @@ const { API_PORT, PG_HOST, PG_PORT, PG_USER, PG_PASSWORD, PG_DATABASE } =
 const PORT = API_PORT;
 const app = express();
 app.use(cors());
+app.use(json());
 
 const db = new Pool({
+  //can find these data in the settings of Home PGSQL on SQLectron
   host: PG_HOST,
   port: Number(PG_PORT),
   user: PG_USER,
@@ -18,19 +21,29 @@ const db = new Pool({
   database: PG_DATABASE,
 });
 
-app.get("/blog/:id", async (req, res) => {
-  const { rows } = await db.query(
-    "SELECT id_news, created_at, content, author FROM blog WHERE id_news = $1",
-    [req.params.id],
-  );
-  res.json(rows[0]);
-});
-
+//Get first table:
 app.get("/blog", async (req, res) => {
   const { rows } = await db.query(
     "SELECT id_news, created_at, content, author FROM blog",
   );
   res.json(rows);
+});
+
+// Get a specific article:
+app.get("/blog/:id", async (req, res) => {
+  const { rows } = await db.query(
+    "SELECT id_news, created_at, content, author FROM blog WHERE id_news=$1",
+    [Number(req.params.id)],
+  );
+  res.json(rows[0]);
+});
+
+//Delete a specifc article:
+app.delete("/blog/:id", async (req, res) => {
+  const { rows } = await db.query("DELETE FROM blog WHERE id_news=$1", [
+    Number(req.params.id),
+  ]);
+  res.json(rows[0]);
 });
 
 app.listen(PORT, () => {
