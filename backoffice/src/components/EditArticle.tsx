@@ -27,23 +27,23 @@ function EditArticle({ article }: EditArticleProps) {
       );
 
       if (!response.ok) {
-        toast.error("Failed to modify the article.");
+        toast.error("L'article n'a pas pu être modifié.");
         return;
       }
 
-      toast.success("Article successfully modified!");
+      toast.success("L'article a bien été modifié !");
       navigate("/blog");
     } catch {
-      toast.error("Unable to connect to the server.");
+      toast.error("Error 500: Unable to connect to the server.");
     }
   };
 
   return (
     <section>
-      <h3>Edit your article</h3>
+      <h3>Modifier l'article </h3>
 
       <form onSubmit={hSubmit}>
-        <label>Author:</label>
+        <label>Auteur :</label>
         <input
           id="author"
           type="text"
@@ -53,7 +53,7 @@ function EditArticle({ article }: EditArticleProps) {
           required
         />
 
-        <label>Content:</label>
+        <label>Contenu :</label>
         <textarea
           id="content"
           name="content"
@@ -61,7 +61,7 @@ function EditArticle({ article }: EditArticleProps) {
           required
         />
 
-        <button type="submit">Save changes</button>
+        <button type="submit">Enregistrer</button>
       </form>
     </section>
   );
