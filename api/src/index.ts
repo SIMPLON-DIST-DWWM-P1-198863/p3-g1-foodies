@@ -18,9 +18,12 @@ const db = new Pool({
   database: PG_DATABASE,
 });
 
-app.get("/", async (req, res) => {
-  const { rows } = await db.query("SELECT 1+1;");
-  res.json(rows);
+app.get("/blog/:id", async (req, res) => {
+  const { rows } = await db.query(
+    "SELECT id_news, created_at, content, author FROM blog WHERE id_news = $1",
+    [req.params.id],
+  );
+  res.json(rows[0]);
 });
 
 app.get("/blog", async (req, res) => {
