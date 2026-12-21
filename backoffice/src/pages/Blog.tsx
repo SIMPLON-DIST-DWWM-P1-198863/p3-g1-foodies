@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import type { Article } from "../types/Article";
 import EditArticle from "../components/EditArticle";
+import DeleteButton from "../components/DeleteButton";
 
 function Blog() {
   // Fetch articles from the backend
@@ -29,6 +30,7 @@ function Blog() {
               <p>{article.author}</p>
               <p>{article.content}</p>
 
+              <DeleteButton id={article.id_news} />
               <EditArticle article={article} />
             </li>
           );
