@@ -16,7 +16,7 @@ function Blog() {
     }
 
     fetchData();
-  }, []);
+  }, [articles]);
 
   return (
     <section>
@@ -31,14 +31,13 @@ function Blog() {
           return (
             <li key={article.id_news}>
               <p>#{article.id_news}</p>
-              <p>{article.created_at}</p>
+              {/* Fix the date issue: conversion JS date to France timezone*/}
+              <p>{new Date(article.created_at).toLocaleString("fr-FR")}</p>
               <p>{article.author}</p>
               <p>{article.content}</p>
-              
 
               <DeleteButton id={article.id_news} />
               <EditArticle article={article} />
-              
             </li>
           );
         })}
