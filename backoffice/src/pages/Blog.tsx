@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
-import type { Article } from "../types/Article";
-import EditArticle from "../components/EditArticle";
 import CreateArticle from "../components/CreateArticle";
+import type { Article } from "../types/Article";
 
 function Blog() {
   // Fetch articles from the backend
@@ -31,8 +30,6 @@ function Blog() {
               <p>{article.created_at}</p>
               <p>{article.author}</p>
               <p>{article.content}</p>
-
-              <EditArticle article={article} />
             </li>
           );
         })}

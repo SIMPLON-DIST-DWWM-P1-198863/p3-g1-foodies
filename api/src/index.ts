@@ -20,7 +20,7 @@ const db = new Pool({
   database: PG_DATABASE,
 });
 
-app.get("/blog", async (req, res) => {
+app.get("/", async (req, res) => {
   const { rows } = await db.query(
     "SELECT * FROM blog ORDER BY created_at DESC;",
   );

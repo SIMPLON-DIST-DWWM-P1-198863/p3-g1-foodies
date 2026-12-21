@@ -24,7 +24,7 @@ export default function CreateArticle() {
 
   return (
     <>
-      <h1>Ajout d'un ticket:</h1>
+      <h2>Ajout d'un ticket:</h2>
 
       <form onSubmit={hSubmit}>
         <label>
