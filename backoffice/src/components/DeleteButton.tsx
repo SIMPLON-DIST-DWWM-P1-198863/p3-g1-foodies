@@ -10,28 +10,28 @@ function DeleteButton({ id }: DeleteButtonProps) {
 
   // Delete a specific article
   const hDeleteArticle = async () => {
-    if (confirm("Are you sure you want to delete this article?")) {
+    if (confirm("Êtes-vous sûr de vouloir supprimer cet article ?")) {
       try {
         const response = await fetch(`http://localhost:3000/blog/${id}`, {
           method: "DELETE",
         });
 
         if (!response.ok) {
-          toast.error("Failed to delete the article.");
+          toast.error("L'article n'a pas été supprimé.");
           return;
         }
 
-        toast.success("Article successfully deleted!");
+        toast.success("L'article a été supprimé avec succès !");
         navigate("/blog");
       } catch {
-        toast.error("Unable to connect to the server.");
+        toast.error("Error 500: Unable to connect to the server.");
       }
     }
   };
 
   return (
     <button type="button" onClick={hDeleteArticle}>
-      Delete
+      x
     </button>
   );
 }
