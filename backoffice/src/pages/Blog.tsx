@@ -21,9 +21,7 @@ function Blog() {
     <section>
       <h1>Blog</h1>
 
-      <CreateArticle
-        onCreated={(article) => setArticles((current) => [article, ...current])}
-      />
+      <CreateArticle />
 
       <ul>
         {articles.map((article) => {
