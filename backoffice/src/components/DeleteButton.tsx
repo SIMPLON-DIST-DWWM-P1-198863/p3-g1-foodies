@@ -30,7 +30,7 @@ function DeleteButton({ id }: DeleteButtonProps) {
   };
 
   return (
-    <button type="button" onClick={hDeleteArticle}>
+    <button type="button" onClick={hDeleteArticle} className="delete-btn">
       x
     </button>
   );
