@@ -1,0 +1,26 @@
+:root {
+  /* couleurs */
+  --fond: #f8f7f2;
+  --vert: #184800;
+  --jaune: #ffd43b;
+  --jaune-fonce: #fcac06;
+  --rouge: #c62828;
+  --rouge-fonce: #a31f1f;
+  --blanc: #fff;
+
+  /* espacements */
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+  --espace-l: 1.5rem;
+
+  /* textes */
+  --texte-petit: 0.8rem;
+  --texte-titre: 2rem;
+
+  /* bordures et largeur */
+  --bordure-fine: 0.1rem;
+  --bordure-epaisse: 0.2rem;
+  --rayon-s: 0.25rem;
+  --rayon-m: 0.5rem;
+  --largeur-max: 45rem;
+}

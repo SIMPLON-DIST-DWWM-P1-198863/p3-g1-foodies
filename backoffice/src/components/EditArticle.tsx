@@ -40,7 +40,7 @@ function EditArticle({ article }: EditArticleProps) {
 
   return (
     <section>
-      <h3>Modifier l'article </h3>
+      <p>Modifier l'article </p>
 
       <form onSubmit={hSubmit}>
         <label>Auteur :</label>
@@ -61,7 +61,7 @@ function EditArticle({ article }: EditArticleProps) {
           required
         />
 
-        <button type="submit">Enregistrer</button>
+        <button type="submit">Modifier</button>
       </form>
     </section>
   );

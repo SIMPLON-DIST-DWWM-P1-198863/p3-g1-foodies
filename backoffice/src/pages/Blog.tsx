@@ -3,6 +3,9 @@ import CreateArticle from "../components/CreateArticle";
 import type { Article } from "../types/Article";
 import EditArticle from "../components/EditArticle";
 import DeleteButton from "../components/DeleteButton";
+import "./Blog.css";
+import "../styles/reset.css";
+import "../styles/palette.css";
 
 function Blog() {
   // Fetch articles from the backend
@@ -19,7 +22,7 @@ function Blog() {
   }, []);
 
   return (
-    <section>
+    <section className="blog">
       <h1>Blog</h1>
 
       <section>
@@ -30,15 +33,17 @@ function Blog() {
         {articles.map((article) => {
           return (
             <li key={article.id_news}>
-              <p>#{article.id_news}</p>
-              <p>{article.created_at}</p>
-              <p>{article.author}</p>
-              <p>{article.content}</p>
-              
+              <p className="ID">#{article.id_news}</p>
+              <p className="Horaire_date">
+                {new Date(article.created_at).toLocaleString("fr-FR")}
+              </p>
+              <p className="Author">{article.author}</p>
+              <p className="Content">{article.content}</p>
 
-              <DeleteButton id={article.id_news} />
-              <EditArticle article={article} />
-              
+              <div className="actions">
+                <EditArticle article={article} />
+                <DeleteButton id={article.id_news} />
+              </div>
             </li>
           );
         })}
