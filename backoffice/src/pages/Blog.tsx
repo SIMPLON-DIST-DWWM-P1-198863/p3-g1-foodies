@@ -19,7 +19,7 @@ function Blog() {
     }
 
     fetchData();
-  }, []);
+  }, [articles]);
 
   return (
     <section className="blog">
@@ -35,6 +35,7 @@ function Blog() {
             <li key={article.id_news}>
               <p className="ID">#{article.id_news}</p>
               <p className="Horaire_date">
+                {/* Fix the date issue: conversion JS date to France timezone*/}
                 {new Date(article.created_at).toLocaleString("fr-FR")}
               </p>
               <p className="Author">{article.author}</p>
